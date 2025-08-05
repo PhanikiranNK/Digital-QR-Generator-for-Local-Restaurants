@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generate QR Code for Digital Restaurant Menu</title>
+
+    <!--Bootstrap CSS CDN-->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!--Bootstrap JS CDN-->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+
+    <style>
+        body {
+            background: url('https://images.unsplash.com/photo-1504674900247-0877df9cc836') no-repeat center center/cover;
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+        }
+        .overlay {
+            background: rgba(0, 0, 0, 0.55);
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .form-container {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(12px);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0px 8px 25px rgba(0,0,0,0.3);
+            max-width: 600px;
+            width: 100%;
+            color: white;
+            animation: fadeIn 0.9s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from {opacity: 0; transform: translateY(30px);}
+            to {opacity: 1; transform: translateY(0);}
+        }
+        h2 {
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 20px;
+            color: #ffffff;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #56ab2f, #a8e063);
+            border: none;
+            padding: 12px 20px;
+            font-size: 1rem;
+            border-radius: 12px;
+            transition: transform 0.3s, background 0.3s;
+        }
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #a8e063, #56ab2f);
+            transform: scale(1.05);
+        }
+        label {
+            color: #e8f5e9;
+        }
+        footer {
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(6px);
+            color: #e0e0e0;
+            text-align: center;
+            padding: 15px;
+            font-size: 0.9rem;
+            box-shadow: 0px -2px 10px rgba(0,0,0,0.3);
+        }
+        footer a {
+            color: #a8e063;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        footer a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg bg-dark shadow">
+        <div class="container">
+            <a href="" class="navbar-brand text-white fw-bold">🌿 Generate QR Code</a>
+        </div>
+    </nav>
+
+    <!-- Background overlay for readability -->
+    <div class="overlay">
+        <div class="form-container">
+            <h2>🍃 Create Your Restaurant QR Code</h2>
+            <form action="{% url 'generate_qr_code' %}" method="POST">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <div class="d-grid mt-4">
+                    <button type="submit" class="btn btn-primary btn-lg">Generate QR Code</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        © 2025 Digital Menu QR | Designed with 🌿 by <a href="#">Phanikiran NK</a>
+    </footer>
+</body>
+</html>
